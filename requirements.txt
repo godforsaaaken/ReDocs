@@ -1,0 +1,45 @@
+# ReDocs: runtime requirements for the portable Windows app (the intent document).
+# Versions were install-tested on Linux only (2 Dec 2026). Test on Windows 10
+# before trusting them, then run `pip freeze > requirements.lock.txt` and treat
+# that lock file as the reproducible record.
+#
+# Target: Windows 10 or newer. Python 3.12 or newer is needed on the BUILD machine
+# (numpy 2.5 requires it); the portable folder carries its own Python, so the
+# office PCs need no Python installed.
+# NOT compatible with Windows 7: Python stopped supporting it after 3.8, so a
+# Windows 7 target would need a different, older set of versions.
+#
+# Portable build: see requirements-dev.txt (PyInstaller, one-folder mode).
+# Install:  python -m venv .venv  ->  .venv\Scripts\activate  ->  pip install -r requirements.txt
+# Developer tools (tests, packaging) live in requirements-dev.txt.
+
+# --- Steps 1-2: open the file; read text and pictures from born-digital PDFs ---
+pypdfium2==5.15.2             # open PDFs (Portable Document Format), render pages, read text with positions
+pikepdf==10.18.1              # pull embedded pictures (logo, stamp, signature) out of a PDF unchanged
+
+# --- Steps 2-3: scanned pages (clean-up, OCR, stamp/signature cut-out) ---
+opencv-python-headless==5.1.0.95   # OpenCV (Open Source Computer Vision Library): straighten, clean, colour/shape detection
+numpy==2.5.5                  # arrays: the image data OpenCV works on
+Pillow==13.0.0                # read and save image files
+pytesseract==0.3.13           # Python wrapper that calls the Tesseract OCR (Optical Character Recognition) program
+
+# --- Step 5: rebuild the Word file ---
+docxtpl==0.20.2               # fills a Word template (also installs Jinja2)
+python-docx==1.2.0            # listed directly because the plain-Word fallback imports it itself
+
+# ---------------------------------------------------------------------------
+# NOT installable with pip (install on Windows separately):
+#   Tesseract OCR program + its Indonesian language data (ind.traineddata);
+#   for development, put the folder containing tesseract.exe on PATH.
+#   For the portable build, copy the Tesseract folder and tessdata next to the app
+#   and point pytesseract at it (tesseract_cmd and TESSDATA_PREFIX).
+#
+# Add later, when needed:
+#   PySide6        # GUI (Graphical User Interface), step 6. Built last. Choose a release at least 2 weeks old.
+#
+# Deliberately left out until measured:
+#   pdfplumber, rapidocr, openpyxl (XLSX export), psutil
+#   PyMuPDF        # AGPL (GNU Affero General Public License): strict sharing rules if you distribute
+#   paddleocr      # heavy install; try only if Tesseract/OCRia-nano measure badly
+#   OCRia-nano     # not a pip package (runs inside LlamaIndex's LiteParse); evaluate separately
+# ---------------------------------------------------------------------------

@@ -1,0 +1,11 @@
+# ReDocs: developer tools only. Not needed to run the program.
+# Install:  pip install -r requirements-dev.txt   (includes the runtime file)
+# Versions were install-tested on Linux only (7 Dec 2026). A one-folder PyInstaller
+# bundle importing every runtime library also built and ran on Linux (about 277 MB
+# unzipped, mostly OpenCV). Build on Windows 10 to get the real size.
+
+-r requirements.txt
+
+pytest==9.2.0                 # run the tests (the scraper already has four)
+pyinstaller==6.22.3           # builds the portable folder: use --onedir (one-file mode unpacks to a temp folder on every launch)
+                              # build on Windows 10, the oldest version you target; PyInstaller does not cross-compile
